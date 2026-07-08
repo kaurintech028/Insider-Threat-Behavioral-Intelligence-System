@@ -43,3 +43,9 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
 @router.get("/me", response_model=schemas.UserOut)
 def read_current_user(current_user: models.User = Depends(auth.get_current_user)):
     return current_user
+@router.get("/users", response_model=list[schemas.UserOut])
+def list_all_users(
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(auth.require_role(["administrator"]))
+):
+    return db.query(models.User).all()
