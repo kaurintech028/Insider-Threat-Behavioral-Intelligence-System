@@ -29,7 +29,12 @@ export default function Register() {
       setSuccess(true);
       setTimeout(() => navigate("/login"), 1200);
     } catch (err) {
-      setError(err.response?.data?.detail || "Registration failed");
+      const detail = err.response?.data?.detail;
+      if (Array.isArray(detail)) {
+        setError(detail.map((d) => d.msg).join(", "));
+      } else {
+        setError(typeof detail === "string" ? detail : "Registration failed");
+      }
     } finally {
       setLoading(false);
     }
@@ -70,7 +75,7 @@ export default function Register() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
+              placeholder="Password"
               required
             />
           </div>
@@ -78,7 +83,9 @@ export default function Register() {
             <label>Role</label>
             <select value={role} onChange={(e) => setRole(e.target.value)}>
               {ROLES.map((r) => (
-                <option key={r.value} value={r.value}>{r.label}</option>
+                <option key={r.value} value={r.value}>
+                  {r.label}
+                </option>
               ))}
             </select>
           </div>
@@ -87,7 +94,11 @@ export default function Register() {
           </button>
         </form>
         {error && <div className="alert-error">{error}</div>}
-        {success && <div className="alert-success">Registered! Redirecting to login...</div>}
+        {success && (
+          <div className="alert-success">
+            Registered! Redirecting to login...
+          </div>
+        )}
         <div className="auth-footer">
           Already have an account? <Link to="/login">Login</Link>
         </div>

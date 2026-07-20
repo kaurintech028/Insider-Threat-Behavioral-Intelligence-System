@@ -171,10 +171,17 @@ export default function Dashboard() {
               <div className="panel-card">
                 <h3>Admin Tools</h3>
                 <p className="sub">Available only to Administrators</p>
-                <div className="empty-note">
-                  User management panel coming soon — view all registered users
-                  via the <code>/users</code> API endpoint.
-                </div>
+                <a
+                  href="/employees"
+                  className="btn-primary"
+                  style={{
+                    display: "inline-block",
+                    textDecoration: "none",
+                    textAlign: "center",
+                  }}
+                >
+                  Manage Employees
+                </a>
               </div>
             )}
           </div>
