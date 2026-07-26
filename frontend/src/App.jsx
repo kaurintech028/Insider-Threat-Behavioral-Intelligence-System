@@ -3,6 +3,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Employees from "./pages/Employees";
+import Anomalies from "./pages/Anomalies";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
@@ -23,6 +24,14 @@ function App() {
         element={
           <ProtectedRoute>
             <Employees />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/anomalies"
+        element={
+          <ProtectedRoute>
+            <Anomalies />
           </ProtectedRoute>
         }
       />
