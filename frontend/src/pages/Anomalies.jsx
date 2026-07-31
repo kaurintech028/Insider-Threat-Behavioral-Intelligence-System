@@ -23,7 +23,6 @@ export default function Anomalies() {
   const [loading, setLoading] = useState(true);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState("");
-
   const authHeader = { headers: { Authorization: `Bearer ${token}` } };
 
   const loadData = async () => {
@@ -41,6 +40,7 @@ export default function Anomalies() {
       setLoading(false);
     }
   };
+
   const downloadCSV = () => {
     const headers = [
       "User",
@@ -65,6 +65,26 @@ export default function Anomalies() {
     link.click();
     URL.revokeObjectURL(url);
   };
+
+  const downloadPDF = async () => {
+    try {
+      const response = await api.get("/analytics/report/pdf", {
+        ...authHeader,
+        responseType: "blob",
+      });
+      const url = URL.createObjectURL(
+        new Blob([response.data], { type: "application/pdf" }),
+      );
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "anomaly_report.pdf";
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError("Failed to download PDF report");
+    }
+  };
+
   const runAnalysis = async () => {
     setRunning(true);
     setError("");
@@ -119,7 +139,14 @@ export default function Anomalies() {
               onClick={downloadCSV}
               style={{ width: "auto", padding: "10px 20px" }}
             >
-              Download Report
+              Download CSV
+            </button>
+            <button
+              className="btn-secondary"
+              onClick={downloadPDF}
+              style={{ width: "auto", padding: "10px 20px" }}
+            >
+              Download PDF
             </button>
           </div>
         </div>
